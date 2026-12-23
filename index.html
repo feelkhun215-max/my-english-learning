@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My English Learning</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f5fa;color:#222;margin:0;padding:15px}
+header{background:#173b70;color:white;padding:20px;border-radius:12px;text-align:center}
+h2{color:#173b70}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+button{padding:10px;border:0;border-radius:8px;background:#2563eb;color:white}
+section{display:none;background:white;padding:15px;border-radius:12px;margin-bottom:12px}
+section.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border:1px solid #ddd;padding:7px;text-align:left}
+th{background:#eaf1ff}
+input{padding:10px;width:90%;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>My English Learning</h1>
+<p>အေျခခံကေန အဂၤလိပ္စာ ေလ့လာၾကမယ္</p>
+</header>
+<nav>
+<button onclick="show('home')">မူလစာမ်က္ႏွာ</button>
+<button onclick="show('basic')">Basic</button>
+<button onclick="show('vocab')">Vocabulary</button>
+<button onclick="show('verb')">Verb 100</button>
+<button onclick="show('grammar')">Grammar</button>
+<button onclick="show('practice')">Practice</button>
+</nav>
+<section id="home" class="active">
+<h2>ႀကိဳဆိုပါတယ္</h2>
+<p>အဂၤလိပ္စာကို အေျခခံကေန တစ္ဆင့္ခ်င္း ေလ့လာၾကမယ္။</p>
+<p>သင္ခန္းစာေတြကို နားလည္ေအာင္ ျဖည္းျဖည္းခ်င္း ေလ့လာပါ။</p>
+</section>
+<section id="basic">
+<h2>Basic English</h2>
+<h3>Alphabet AZ</h3>
+<p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+<h3>Parts of Speech</h3>
+<table>
+<tr><th>English</th><th>ျမန္မာ</th></tr>
+<tr><td>Noun</td><td>နာမ္</td></tr>
+<tr><td>Pronoun</td><td>နာမ္စား</td></tr>
+<tr><td>Verb</td><td>ႀကိယာ</td></tr>
+<tr><td>Adjective</td><td>နာမဝိေသသန</td></tr>
+<tr><td>Adverb</td><td>ႀကိယာဝိေသသန</td></tr>
+<tr><td>Preposition</td><td>ဝိဘတ္</td></tr>
+<tr><td>Conjunction</td><td>စကားဆက္</td></tr>
+<tr><td>Interjection</td><td>အာေမဍိတ္</td></tr>
+</table>
+</section>
+<section id="vocab">
+<h2>Vocabulary</h2>
+<input id="search" placeholder="စကားလုံးရွာရန္" oninput="filterWords()">
+<table><thead><tr><th>English</th><th>အသံထြက္</th><th>အဓိပ္ပါယ်</th></tr></thead><tbody id="vocabRows"></tbody></table>
+</section>
+<section id="verb">
+<h2>Verb Forms</h2>
+<p>V1 = မူလပုံစံ၊ V2 = အတိတ္ပုံစံ၊ V3 = Past Participle</p>
+<input id="vsearch" placeholder="Verb ရွာရန္" oninput="filterVerbs()">
+<table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>အသံထြက္</th><th>အဓိပ္ပါယ်</th></tr></thead><tbody id="verbRows"></tbody></table>
+</section>
+<section id="grammar">
+<h2>Grammar</h2>
+<h3>Subject + Verb + Object</h3>
+<table>
+<tr><th>English</th><th>မြန်မာအဓိပ္ပါယ်</th></tr>
+<tr><td>I eat rice.</td><td>ကြၽန္ေတာ္ ထမင္းစားတယ္။</td></tr>
+<tr><td>She reads a book.</td><td>သူမ စာအုပ္ဖတ္တယ္။</td></tr>
+<tr><td>They play football.</td><td>သူတို႔ ေဘာလုံးကစားတယ္။</td></tr>
+</table>
+</section>
+<section id="practice">
+<h2>Practice</h2>
+<p>Beautiful ဆိုတာ ဘယ္အမ်ိဳးအစားလဲ။</p>
+<button onclick="alert('Adjective  နာမဝိေသသန ျဖစ္ပါတယ္။')">အေျဖၾကည့္ရန္</button>
+</section>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+const words=[
+["Book","ဘြတ္ခ္","စာအုပ္"],["Pen","ပဲန္","ေဘာပင္"],["Water","ေဝၚတာ","ေရ"],["Food","ဖူးဒ္","အစားအစာ"],["Rice","ရိုက္စ္","ထမင္း"],["House","ေဟာက္စ္","အိမ္"],["School","စကူးလ္","ေက်ာင္း"],["Father","ဖားသား","အေဖ"],["Mother","မားသား","အေမ"],["Friend","ဖရင့္ဒ္","သူငယ္ခ်င္း"],["Good","ဂြတ္ဒ္","ေကာင္းေသာ"],["Beautiful","ဗ်ဴးတီဖူးလ္","လွပေသာ"]
+];
+const verbs=[
+["Eat","Ate","Eaten","အီးတ္အိတ္အီးတန္","စားသည္"],
+["Drink","Drank","Drunk","ဒရင့္ခ္ဒရန႔္ခ္ဒရန႔္ခ္","ေသာက္သည္"],
+["Go","Went","Gone","ဂိုးဝင့္တ္ေဂါန္","သြားသည္"],
+["Come","Came","Come","ကမ္းေကးမ္ကမ္း","လာသည္"],
+["Sleep","Slept","Slept","စလိပ္စလက္ပ္တ္စလက္ပ္တ္","အိပ္သည္"],
+["Wake","Woke","Woken","ဝိတ္ခ္ဝိုးခ္ဝိုးကန္","နိုးသည္"],
+["Walk","Walked","Walked","ေဝါ့ခ္ေဝါ့ခ္တ္ေဝါ့ခ္တ္","လမ္းေလွ်ာက္သည္"],
+["Run","Ran","Run","ရန္ရဲန္ရန္","ေျပးသည္"],
+["Sit","Sat","Sat","စစ္တ္ဆက္တ္ဆက္တ္","ထိုင္သည္"],
+["Stand","Stood","Stood","စတန္းဒ္စတုဒ္စတုဒ္","မတ္တတ္ရပ္သည္"],
+["Work","Worked","Worked","ဝါ့ခ္ဝါ့ခ္တ္ဝါ့ခ္တ္","အလုပ္လုပ္သည္"],
+["Play","Played","Played","ပေလးပေလးဒ္ပေလးဒ္","ကစားသည္"],
+["Cook","Cooked","Cooked","ကြတ္ခ္ကြတ္ခ္တ္ကြတ္ခ္တ္","ခ်က္ျပဳတ္သည္"],
+["Wash","Washed","Washed","ေဝါ့ရွ္ေဝါ့ရွ္တ္ေဝါ့ရွ္တ္","ေဆးေၾကာသည္"],
+["Clean","Cleaned","Cleaned","ကလင္းကလင္းဒ္ကလင္းဒ္","သန႔္ရွင္းသည္"],
+["Open","Opened","Opened","အိုးပန္အိုးပန္ဒ္အိုးပန္ဒ္","ဖြင့္သည္"],
+["Close","Closed","Closed","ကလိုးဇ္ကလိုးဇ္ဒ္ကလိုးဇ္ဒ္","ပိတ္သည္"],
+["Stop","Stopped","Stopped","စေတာ့ပ္စေတာ့ပ္တ္စေတာ့ပ္တ္","ရပ္သည္"],
+["Start","Started","Started","စတာ့တ္စတာ့တ္ဒ္စတာ့တ္ဒ္","စတင္သည္"],
+["Wait","Waited","Waited","ဝိတ္ဝိတ္တစ္ဒ္ဝိတ္တစ္ဒ္","ေစာင့္သည္"],
+["Read","Read","Read","ရီးဒ္ရက္ဒ္ရက္ဒ္","ဖတ္သည္"],
+["Write","Wrote","Written","ရိုက္တ္ရိုးတ္ရစ္တန္","ေရးသည္"],
+["Speak","Spoke","Spoken","စပိခ္စပိုးခ္စပိုးကန္","ေျပာသည္"],
+["Listen","Listened","Listened","လစ္ဆန္လစ္ဆန္ဒ္လစ္ဆန္ဒ္","နားေထာင္သည္"],
+["Hear","Heard","Heard","ဟီးယားဟာ့ဒ္ဟာ့ဒ္","ၾကားသည္"],
+["See","Saw","Seen","စီးေဆာစီးန္","ျမင္သည္"],
+["Look","Looked","Looked","လြတ္ခ္လြတ္ခ္တ္လြတ္ခ္တ္","ၾကည့္သည္"],
+["Watch","Watched","Watched","ေဝါ့ခ်္ေဝါ့ခ်္တ္ေဝါ့ခ်္တ္","ေစာင့္ၾကည့္သည္"],
+["Learn","Learned","Learned","လန္းလန္းဒ္လန္းဒ္","သင္ယူသည္"],
+["Teach","Taught","Taught","တီးခ်္ေတာ့တ္ေတာ့တ္","သင္ၾကားသည္"],
+["Ask","Asked","Asked","အက္စ္ခ္အက္စ္ခ္တ္အက္စ္ခ္တ္","ေမးသည္"],
+["Answer","Answered","Answered","အန္ဆာအန္ဆာဒ္အန္ဆာဒ္","ေျဖသည္"],
+["Tell","Told","Told","တဲလ္တိုးလ္ဒ္တိုးလ္ဒ္","ေျပာျပသည္"],
+["Say","Said","Said","ေဆးဆဲဒ္ဆဲဒ္","ေျပာသည္"],
+["Call","Called","Called","ေကာလ္ေကာလ္ဒ္ေကာလ္ဒ္","ဖုန္းေခၚသည္"],
+["Explain","Explained","Explained","အစ္စပလိန္းအစ္စပလိန္းဒ္အစ္စပလိန္းဒ္","ရွင္းျပသည္"],
+["Show","Showed","Shown","ရွိုးရွိုးဒ္ရွိုးန္","ျပသည္"],
+["Repeat","Repeated","Repeated","ရီပိတ္ရီပိတ္တစ္ဒ္ရီပိတ္တစ္ဒ္","ထပ္ေျပာသည္"],
+["Understand","Understood","Understood","အန္ဒါစတန္းဒ္အန္ဒါစတုဒ္အန္ဒါစတုဒ္","နားလည္သည္"],
+["Remember","Remembered","Remembered","ရီမဲမ္ဘာရီမဲမ္ဘာဒ္ရီမဲမ္ဘာဒ္","မွတ္မိသည္"],
+["Buy","Bought","Bought","ဘိုင္ေဘာတ္ေဘာတ္","ဝယ္သည္"],
+["Sell","Sold","Sold","ဆဲလ္ဆိုလ္ဒ္ဆိုလ္ဒ္","ေရာင္းသည္"],
+["Give","Gave","Given","ဂစ္ဗ္ေဂးဗ္ဂစ္ဗန္","ေပးသည္"],
+["Take","Took","Taken","တိတ္ခ္တြတ္ခ္ေတးကန္","ယူသည္"],
+["Make","Made","Made","မိတ္ခ္မိတ္ဒ္မိတ္ဒ္","ျပဳလုပ္သည္"],
+["Do","Did","Done","ဒူးဒစ္ဒ္ဒန္","လုပ္သည္"],
+["Build","Built","Built","ဘီလ္ဒ္ဘစ္လ္တ္ဘစ္လ္တ္","တည္ေဆာက္သည္"],
+["Fix","Fixed","Fixed","ဖစ္ခ္စ္ဖစ္ခ္စ္တ္ဖစ္ခ္စ္တ္","ျပင္ဆင္သည္"],
+["Carry","Carried","Carried","ကဲရီကဲရီးဒ္ကဲရီးဒ္","သယ္ေဆာင္သည္"],
+["Move","Moved","Moved","မူးဗ္မူးဗ္ဒ္မူးဗ္ဒ္","ေ႐ႊ႕သည္"],
+["Bring","Brought","Brought","ဘရင္းဘေရာ့တ္ဘေရာ့တ္","ယူလာသည္"],
+["Send","Sent","Sent","ဆဲန္ဒ္ဆဲန႔္တ္ဆဲန႔္တ္","ပို႔သည္"],
+["Find","Found","Found","ဖိုင္န္ဒ္ေဖာင္းဒ္ေဖာင္းဒ္","ရွာေတြ႕သည္"],
+["Search","Searched","Searched","ဆာ့ခ်္ဆာ့ခ်္တ္ဆာ့ခ်္တ္","ရွာေဖြသည္"],
+["Use","Used","Used","ယူဇ္ယူဇ္ဒ္ယူဇ္ဒ္","အသုံးျပဳသည္"],
+["Cut","Cut","Cut","ကတ္ကတ္ကတ္","ျဖတ္သည္"],
+["Put","Put","Put","ပြတ္ပြတ္ပြတ္","ထားသည္"],
+["Hold","Held","Held","ဟိုးလ္ဒ္ဟဲလ္ဒ္ဟဲလ္ဒ္","ကိုင္ထားသည္"],
+["Wear","Wore","Worn","ဝဲယားေဝါေဝါန္","ဝတ္ဆင္သည္"],
+["Drive","Drove","Driven","ဒရိုက္ဗ္ဒရိုးဗ္ဒရစ္ဗန္","ေမာင္းႏွင္သည္"],
+["Love","Loved","Loved","လဗ္လဗ္ဒ္လဗ္ဒ္","ခ်စ္သည္"],
+["Like","Liked","Liked","လိုက္ခ္လိုက္ခ္တ္လိုက္ခ္တ္","ႏွစ္သက္သည္"],
+["Hate","Hated","Hated","ဟိတ္ဟိတ္တစ္ဒ္ဟိတ္တစ္ဒ္","မုန္းသည္"],
+["Want","Wanted","Wanted","ေဝါန႔္တ္ေဝါန႔္တစ္ဒ္ေဝါန႔္တစ္ဒ္","လိုခ်င္သည္"],
+["Need","Needed","Needed","နီးဒ္နီးဒစ္ဒ္နီးဒစ္ဒ္","လိုအပ္သည္"],
+["Know","Knew","Known","နိုးန်ဴးနိုးန္","သိသည္"],
+["Think","Thought","Thought","သင့္ခ္ေသာတ္ေသာတ္","စဥ္းစားသည္"],
+["Believe","Believed","Believed","ဘီလိဗ္ဘီလိဗ္ဒ္ဘီလိဗ္ဒ္","ယုံၾကည္သည္"],
+["Feel","Felt","Felt","ဖီးလ္ဖဲလ္တ္ဖဲလ္တ္","ခံစားသည္"],
+["Hope","Hoped","Hoped","ဟိုးပ္ဟိုးပ္တ္ဟိုးပ္တ္","ေမွ်ာ္လင့္သည္"],
+["Try","Tried","Tried","ထရိုင္ထရိုင္ဒ္ထရိုင္ဒ္","ႀကိဳးစားသည္"],
+["Choose","Chose","Chosen","ခ်ဴးဇ္ခိုးဇ္ခိုးဇန္","ေ႐ြးခ်ယ္သည္"],
+["Decide","Decided","Decided","ဒီဆိုက္ဒ္ဒီဆိုက္ဒစ္ဒ္ဒီဆိုက္ဒစ္ဒ္","ဆုံးျဖတ္သည္"],
+["Plan","Planned","Planned","ပလဲန္ပလဲန္ဒ္ပလဲန္ဒ္","အစီအစဥ္ဆြဲသည္"],
+["Forget","Forgot","Forgotten","ေဖာ္ဂက္တ္ေဖာ္ေဂါ့တ္ေဖာ္ေဂါ့တန္","ေမ့သည္"],
+["Enjoy","Enjoyed","Enjoyed","အင္ဂြၽိုင္းအင္ဂြၽိုင္းဒ္အင္ဂြၽိုင္းဒ္","ေပ်ာ္ေမြ႕သည္"],
+["Worry","Worried","Worried","ဝါရီဝါရီးဒ္ဝါရီးဒ္","စိုးရိမ္သည္"],
+["Smile","Smiled","Smiled","စမိုင္လ္စမိုင္လ္ဒ္စမိုင္လ္ဒ္","ၿပဳံးသည္"],
+["Laugh","Laughed","Laughed","လက္ဖ္လက္ဖ္တ္လက္ဖ္တ္","ရယ္သည္"],
+["Cry","Cried","Cried","ခရိုင္ခရိုင္ဒ္ခရိုင္ဒ္","ငိုသည္"],
+["Meet","Met","Met","မီးတ္မက္တ္မက္တ္","ေတြ႕ဆုံသည္"],
+["Visit","Visited","Visited","ဗစ္ဇစ္ဗစ္ဇစ္တစ္ဒ္ဗစ္ဇစ္တစ္ဒ္","လည္ပတ္သည္"],
+["Travel","Travelled","Travelled","ထရက္ဗယ္ထရက္ဗယ္ဒ္ထရက္ဗယ္ဒ္","ခရီးသြားသည္"],
+["Leave","Left","Left","လီးဗ္လက္ဖ္တ္လက္ဖ္တ္","ထြက္ခြာသည္"],
+["Arrive","Arrived","Arrived","အရိုက္ဗ္အရိုက္ဗ္ဒ္အရိုက္ဗ္ဒ္","ေရာက္ရွိသည္"],
+["Stay","Stayed","Stayed","စေတးစေတးဒ္စေတးဒ္","ေနထိုင္သည္"],
+["Live","Lived","Lived","လစ္ဗ္လစ္ဗ္ဒ္လစ္ဗ္ဒ္","ေနထိုင္သည္"],
+["Die","Died","Died","ဒိုင္ဒိုင္ဒ္ဒိုင္ဒ္","ေသဆုံးသည္"],
+["Grow","Grew","Grown","ဂရိုးဂ႐ူးဂရိုးန္","ႀကီးထြားသည္"],
+["Change","Changed","Changed","ခ်ိန္းဂ်္ခ်ိန္းဂ်္ဒ္ခ်ိန္းဂ်္ဒ္","ေျပာင္းလဲသည္"],
+["Rain","Rained","Rained","ရိန္းရိန္းဒ္ရိန္းဒ္","မိုး႐ြာသည္"],
+["Fall","Fell","Fallen","ေဖာလ္ဖဲလ္ေဖာလန္","က်သည္"],
+["Break","Broke","Broken","ဘရိတ္ခ္ဘရိုးခ္ဘရိုးကန္","က်ိဳးသည္ / ဖ်က္သည္"],
+["Win","Won","Won","ဝင္းဝန္ဝန္","အနိုင္ရသည္"],
+["Lose","Lost","Lost","လူးဇ္ေလာ့စ္တ္ေလာ့စ္တ္","ရႈံးသည္ / ေပ်ာက္ဆုံးသည္"],
+["Pay","Paid","Paid","ေပးေပးဒ္ေပးဒ္","ေပးေခ်သည္"],
+["Save","Saved","Saved","ေဆးဗ္ေဆးဗ္ဒ္ေဆးဗ္ဒ္","သိမ္းဆည္းသည္"],
+["Check","Checked","Checked","ခ်က္ခ္ခ်က္ခ္တ္ခ်က္ခ္တ္","စစ္ေဆးသည္"],
+["Turn","Turned","Turned","တာန္းတာန္းဒ္တာန္းဒ္","လွည့္သည္"],
+["Help","Helped","Helped","ဟဲလ္ပ္ဟဲလ္ပ္တ္ဟဲလ္ပ္တ္","ကူညီသည္"]
+];
+function renderWords(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('vocabRows').innerHTML=words.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+function renderVerbs(){let q=document.getElementById('vsearch').value.toLowerCase();document.getElementById('verbRows').innerHTML=verbs.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+renderWords();renderVerbs();
+</script>
+</body>
+</html>
