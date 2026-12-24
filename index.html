@@ -813,12 +813,127 @@ words: [
 
 ];
 
+// 
+// Burmese pronunciation dictionary
+const pronunciation = {
+  "person": "ပါးဆန်",
+  "man": "မဲန်",
+  "woman": "ဝုမန်",
+  "boy": "ဘွိုင်း",
+  "girl": "ဂါးလ်",
+  "child": "ချိုင်းလ်ဒ်",
+  "baby": "ဘေးဘီ",
+  "father": "ဖားသား",
+  "mother": "မားသား",
+  "brother": "ဘရာသား",
+  "sister": "စစ္စတာ",
+  "family": "ဖဲမလီ",
+  "friend": "ဖရင့်ဒ်",
+  "teacher": "တီချာ",
+  "student": "စတူဒန့်",
+  "doctor": "ဒေါက်တာ",
+  "house": "ဟောက်စ်",
+  "room": "ရူးမ်",
+  "door": "ဒေါ",
+  "window": "ဝင်းဒိုး",
+  "table": "တေးဘယ်လ်",
+  "chair": "ချဲ",
+  "bed": "ဘက်ဒ်",
+  "book": "ဘွတ်ခ်",
+  "pen": "ပဲန်",
+  "school": "စကူးလ်",
+  "water": "ဝေါတာ",
+  "apple": "အဲပလ်",
+  "banana": "ဘနားနား",
+  "orange": "အော်ရင့်ချ်",
+  "I": "အိုင်",
+  "you": "ယူ",
+  "he": "ဟီး",
+  "she": "ရှီး",
+  "it": "အစ်",
+  "we": "ဝီ",
+  "they": "ဒေး",
+  "be": "ဘီ",
+  "have": "ဟဲဗ်",
+  "do": "ဒူး",
+  "say": "ဆေး",
+  "go": "ဂိုး",
+  "come": "ကမ်း",
+  "get": "ဂက်",
+  "make": "မိတ်ခ်",
+  "know": "နိုး",
+  "think": "သင့်ခ်",
+  "take": "တိတ်ခ်",
+  "see": "စီး",
+  "want": "ဝေါင့်",
+  "use": "ယူဇ်",
+  "find": "ဖိုင်းဒ်",
+  "give": "ဂစ်ဗ်",
+  "tell": "တဲလ်",
+  "work": "ဝါ့ခ်",
+  "call": "ကောလ်",
+  "try": "ထရိုင်",
+  "ask": "အက်စ်ခ်",
+  "help": "ဟဲလ်ပ်",
+  "talk": "တော့ခ်",
+  "start": "စတားတ်",
+  "show": "ရှိုး",
+  "hear": "ဟီးယား",
+  "play": "ပလေး",
+  "run": "ရန်",
+  "write": "ရိုက်တ်",
+  "read": "ရီးဒ်",
+  "eat": "အီးတ်",
+  "drink": "ဒရင့်ခ်",
+  "good": "ဂွတ်ဒ်",
+  "bad": "ဘဲဒ်",
+  "big": "ဘစ်ဂ်",
+  "small": "စမောလ်",
+  "beautiful": "ဗျူးတီဖုလ်",
+  "happy": "ဟဲပီ",
+  "sad": "ဆဲဒ်",
+  "easy": "အီးဇီ",
+  "difficult": "ဒစ်ဖီကလ်တ်",
+  "fast": "ဖတ်စ်တ်",
+  "slow": "စလိုး",
+  "hot": "ဟော့တ်",
+  "cold": "ကိုးလ်ဒ်",
+  "always": "အောလ်ဝေးဇ်",
+  "usually": "ယူရှုအလီ",
+  "often": "အော့ဖန်",
+  "sometimes": "ဆမ်းတိုင်းမ်ဇ်",
+  "never": "နက်ဗာ",
+  "quickly": "ကွစ်ခ်လီ",
+  "slowly": "စလိုးလီ",
+  "carefully": "ကဲယားဖုလီ",
+  "here": "ဟီးယား",
+  "there": "ဒဲယား",
+  "in": "အင်",
+  "on": "အွန်",
+  "at": "အက်တ်",
+  "under": "အန်ဒါ",
+  "over": "အိုးဗာ",
+  "with": "ဝစ်သ်",
+  "without": "ဝစ်သောက်",
+  "from": "ဖရမ်",
+  "to": "တူး",
+  "for": "ဖော",
+  "and": "အဲန်ဒ်",
+  "but": "ဘတ်",
+  "or": "အော",
+  "because": "ဘီကော့ဇ်",
+  "if": "အစ်ဖ်",
+  "when": "ဝဲန်",
+  "Wow!": "ဝေါ!",
+  "Hello!": "ဟဲလို!",
+  "Oh!": "အိုး!"
+};
+
 // Create tabs and vocabulary tables
 const tabs = document.getElementById("tabs");
 const content = document.getElementById("content");
 
 lessons.forEach((lesson, index) => {
-
   const button = document.createElement("button");
   button.className = "tab" + (index === 0 ? " active" : "");
   button.innerHTML = `${lesson.name}<small>${lesson.myanmar}</small>`;
@@ -826,7 +941,6 @@ lessons.forEach((lesson, index) => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-
     button.classList.add("active");
     document.getElementById("panel" + index).classList.add("active");
   });
@@ -838,15 +952,17 @@ lessons.forEach((lesson, index) => {
   section.id = "panel" + index;
 
   section.innerHTML = `
-    <h2>${lesson.name} — ${lesson.myanmar}</h2>
-    <input class="search" type="search" placeholder="English သို့မဟုတ် မြန်မာလို ရှာရန်">
+    <h2>${lesson.name}  ${lesson.myanmar}</h2>
+    <input class="search" type="search"
+      placeholder="English၊ အသံထွက် သို့မဟုတ် မြန်မာလို ရှာရန်">
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>စဉ်</th>
             <th>English</th>
-            <th>မြန်မာ</th>
+            <th>အသံထွက်</th>
+            <th>မြန်မာအဓိပ္ပာယ်</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -858,8 +974,9 @@ lessons.forEach((lesson, index) => {
 
   lesson.words.forEach((word, i) => {
     const row = document.createElement("tr");
+    const sound = pronunciation[word[0]] || "အသံထွက် ထပ်ဖြည့်ရန်";
 
-    [i + 1, word[0], word[1]].forEach(value => {
+    [i + 1, word[0], sound, word[1]].forEach(value => {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
@@ -882,6 +999,7 @@ lessons.forEach((lesson, index) => {
 
   content.appendChild(section);
 });
+
 
 </script>
 </body>
