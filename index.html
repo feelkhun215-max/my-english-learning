@@ -2,95 +2,74 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My English Learning</title>
 <style>
-body{font-family:'Pyidaungsu','Myanmar Text',Arial,sans-serif;background:#f3f5fa;margin:0;padding:12px;color:#222}
-header{background:#173b70;color:#fff;padding:18px;border-radius:12px;text-align:center;margin-bottom:12px}
-h2{color:#173b70;margin:5px 0 10px}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-button{padding:9px 11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:13px;cursor:pointer}
-section{display:none;background:#fff;padding:12px;border-radius:12px}
+body{font-family:'Pyidaungsu',Arial,sans-serif;background:#f3f5fa;margin:0;padding:12px}
+header{background:#173b70;color:#fff;padding:15px;border-radius:10px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{padding:9px;border:0;border-radius:7px;background:#2563eb;color:#fff}
+section{display:none;background:#fff;padding:12px;border-radius:10px}
 section.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #d9e0ee;padding:6px;text-align:left}
-th{background:#eaf1ff;color:#173b70}
-tr:nth-child(even){background:#fafbff}
-input{padding:9px;width:95%;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border:1px solid #ccc;padding:6px;text-align:left}
+th{background:#2563eb;color:#fff}
 </style>
 </head>
 <body>
-<header>
-<h1>My English Learning</h1>
-<p>Learn English Step by Step</p>
-</header>
-
+<header><h1>My English Learning</h1></header>
 <nav>
 <button onclick="show('home')">မူလ</button>
 <button onclick="show('noun')">Noun 100</button>
-<button onclick="show('pronoun')">Pronoun</button>
 <button onclick="show('verb')">Verb 100</button>
-<button onclick="show('adj')">Adj 100</button>
-<button onclick="show('adv')">Adv 100</button>
-<button onclick="show('prep')">Prep</button>
-<button onclick="show('conj')">Conj</button>
-<button onclick="show('interj')">Interj</button>
 </nav>
-
 <section id="home" class="active">
-<h2>Welcome to English Learning</h2>
-<p>English စကားလုံးများ၊ မြန်မာအသံထွက်များနှင့် မြန်မာအဓိပ္ပာယ်များကို လေ့လာနိုင်ပါသည်။</p>
-<p>အပေါ်က ခလုတ်များနှိပ်ပြီး ဝါစင်္ဂ ၈ မျိုးကို ဇယားပုံစံဖြင့် လေ့လာပါ။</p>
+<h2>ကြိုဆိုပါတယ်</h2>
+<p>အင်္ဂလိပ်စာကို အခြေခံကနေ လေ့လာကြမယ်။</p>
 </section>
-
 <section id="noun">
-<h2>Noun (နာမ် ၁၀၀)</h2>
-<input id="ns" placeholder="ရှာရန်..." oninput="f('n')">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="nt"></tbody></table>
+<h2>Noun (နာမ်)</h2>
+<table><tr><th>English</th><th>အဓိပ္ပာယ်</th></tr>
+<tr><td>Time</td><td>အချိန်</td></tr>
+<tr><td>Year</td><td>နှစ်</td></tr>
+<tr><td>People</td><td>လူများ</td></tr>
+<tr><td>Way</td><td>လမ်း</td></tr>
+<tr><td>Day</td><td>နေ့</td></tr>
+<tr><td>Man</td><td>လူ</td></tr>
+<tr><td>Thing</td><td>အရာ</td></tr>
+<tr><td>Woman</td><td>မိန်းမ</td></tr>
+<tr><td>Life</td><td>ဘဝ</td></tr>
+<tr><td>Child</td><td>ကလေး</td></tr>
+<tr><td>World</td><td>ကမ္ဘာ</td></tr>
+<tr><td>School</td><td>ကျောင်း</td></tr>
+<tr><td>Family</td><td>မိသားစု</td></tr>
+<tr><td>Student</td><td>ကျောင်းသား</td></tr>
+<tr><td>Country</td><td>နိုင်ငံ</td></tr>
+<tr><td>Water</td><td>ရေ</td></tr>
+<tr><td>Book</td><td>စာအုပ်</td></tr>
+<tr><td>Teacher</td><td>ဆရာ/ဆရာမ</td></tr>
+</table>
 </section>
-
-<section id="pronoun">
-<h2>Pronoun (နာမ်စား)</h2>
-<table><thead><tr><th>Pronoun</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="pt"></tbody></table>
-</section>
-
 <section id="verb">
-<h2>Verb (ကြိယာ ၁၀၀)</h2>
-<input id="vs" placeholder="ရှာရန်..." oninput="f('v')">
-<table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="vt"></tbody></table>
+<h2>Verb (ကြိယာ)</h2>
+<table><tr><th>V1</th><th>V2</th><th>V3</th><th>အဓိပ္ပာယ်</th></tr>
+<tr><td>Eat</td><td>Ate</td><td>Eaten</td><td>စားသည်</td></tr>
+<tr><td>Go</td><td>Went</td><td>Gone</td><td>သွားသည်</td></tr>
+<tr><td>Sleep</td><td>Slept</td><td>Slept</td><td>အိပ်သည်</td></tr>
+<tr><td>Come</td><td>Came</td><td>Come</td><td>လာသည်</td></tr>
+<tr><td>Run</td><td>Ran</td><td>Run</td><td>ပြေးသည်</td></tr>
+<tr><td>Read</td><td>Read</td><td>Read</td><td>ဖတ်သည်</td></tr>
+<tr><td>Write</td><td>Wrote</td><td>Written</td><td>ရေးသည်</td></tr>
+<tr><td>Speak</td><td>Spoke</td><td>Spoken</td><td>ပြောသည်</td></tr>
+<tr><td>Learn</td><td>Learned</td><td>Learned</td><td>သင်ယူသည်</td></tr>
+<tr><td>Teach</td><td>Taught</td><td>Taught</td><td>သင်ကြားသည်</td></tr>
+</table>
 </section>
-
-<section id="adj">
-<h2>Adjective (၁၀၀)</h2>
-<input id="as" placeholder="ရှာရန်..." oninput="f('a')">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="at"></tbody></table>
-</section>
-
-<section id="adv">
-<h2>Adverb (၁၀၀)</h2>
-<input id="ds" placeholder="ရှာရန်..." oninput="f('d')">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="dt"></tbody></table>
-</section>
-
-<section id="prep">
-<h2>Preposition (ဝိဘတ်)</h2>
-<table><thead><tr><th>Preposition</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="prt"></tbody></table>
-</section>
-
-<section id="conj">
-<h2>Conjunction (စကားဆက်)</h2>
-<table><thead><tr><th>Conjunction</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="ct"></tbody></table>
-</section>
-
-<section id="interj">
-<h2>Interjection (အာမေဍိတ်)</h2>
-<table><thead><tr><th>Interjection</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="it"></tbody></table>
-</section>
-
 <script>
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
-const D={
-n:[["Time","တိုင်းမ်","အချိန်"],["Year","ယီးယား","နှစ်"],["People","ပီးပယ်","လူများ"],["Way","ဝေး","လမ်း"],["Day","ဒေး","နေ့"],["Man","မန်","လူ"],["Thing","သင်း","အရာ"],["Woman","ဝူးမန်","မိန်းမ"],["Life","လိုက်ဖ်","ဘဝ"],["Child","ချိုင်းလ်ဒ်","ကလေး"],["World","ဝေါလ်ဒ်","ကမ္ဘာ"],["School","စကူးလ်","ကျောင်း"],["State","စတိတ်","ပြည်နယ်"],["Family","ဖားမလီ","မိသားစု"],["Student","စတူးဒင့်","ကျောင်းသား"],["Group","ဂရုပ်","အုပ်စု"],["Country","ကန်ထရီ","နိုင်ငံ"],["Problem","ပရော့ဘလမ်","ပြဿနာ"],["Hand","ဟန်ဒ်","လက်"],["Part","ပါတ်","အပိုင်း"],["Place","ပလေး","နေရာ"],["Case","ကေ့စ်","အမှု"],["Week","ဝီးခ်","အပတ်"],["Company","ကမ်ပဏီ","ကုမ္ပဏီ"],["System","စစ်စတမ်","စနစ်"],["Program","ပရိုဂရမ်","ပရိုဂရမ်"],["Question","ကွက်စချင်း","မေးခွန်း"],["Work","ဝါ့ခ်","အလုပ်"],["Government","ဂါဗန်မင့်","အစိုးရ"],["Number","နမ်ဘာ","နံပါတ်"],["Night","နိုက်တ်","ည"],["Point","ပွိုင့်","အချက်"],["Home","ဟုမ်း","အိမ်"],["Water","ဝေါ်တာ","ရေ"],["Room","ရူးမ်","အခန်း"],["Mother","မားသား","အမေ"],["Area","အေရီယာ","ဧရိယာ"],["Money","မနီ","ငွေ"],["Story","စတော်ရီ","ပုံပြင်"],["Fact","ဖက်တ်","အချက်"],["Month","မန့်သ်","လ"],["Lot","လော့တ်","အများကြီး"],["Right","ရိုက်တ်","အခွင့်"],["Study","စတတီ","လေ့လာမှု"],["Book","ဘွတ်ခ်","စာအုပ်"],["Eye","အိုင်","မျက်လုံး"],["Job","ဂျော့ဘ်","အလုပ်"],["Word","ဝေါ့ဒ်","စကားလုံး"],["Business","ဘစ်ဇနက်စ်","စီးပွားရေး"],["Issue","အစ်ရှူး","ကိစ္စ"],["Side","ဆိုက်ဒ်","ဘက်"],["Kind","ကိုင်ဒ်","အမျိုးအစား"],["Head","ဟက်ဒ်","ခေါင်း"],["House","ဟောက်စ်","အိမ်"],["Service","ဆာဗစ်","ဝန်ဆောင်မှု"],["Friend","ဖရင့်ဒ်","သူငယ်ချင်း"],["Father","ဖားသား","အဖေ"],["Power","ပါဝါ","စွမ်းအား"],["Hour","အာအာ","နာရီ"],["Game","ဂေ့မ်","ကစားနည်း"],["Line","လိုင်း","မျဉ်း"],["End","အင်ဒ်","အဆုံး"],["Member","မဲမ်ဘာ","အဖွဲ့ဝင်"],["Law","လော","ဥပဒေ"],["Car","ကား","ကား"],["City","စီတီ","မြို့"],["Community","ကွန်မြူနတီ","အသိုင်းအဝိုင်း"],["Name","နေ့မ်","နာမည်"],["President","ပရက်စီဒင့်","သမ္မတ"],["Team","တီးမ်","အသင်း"],["Minute","မီနစ်","မိနစ်"],["Idea","အိုင်ဒီယာ","အကြံဉာဏ်"],["Kid","ကစ်ဒ်","ကလေး"],["Body","ဘော်ဒီ","ခန္ဓာကိုယ်"],["Information","အင်ဖော်မေးရှင်း","အချက်အလက်"],["Back","ဘက်","နောက်ကျော"],["Parent","ပဲရင့်","မိဘ"],["Face","ဖေ့စ်","မျက်နှာ"],["Others","အားသား","အခြားသူများ"],["Level","လဲဗယ်","အဆင့်"],["Office","အော့ဖစ်","ရုံး"],["Door","ဒေါ","တံခါး"],["Health","ဟယ်လ်သ်","ကျန်းမာရေး"],["Person","ပါဆင်","လူ"],["Art","အာ့တ်","အနုပညာ"],["War","ဝါး","စစ်"],["History","ဟစ်စတရီ","သမိုင်း"],["Party","ပါတီ","ပါတီ/ပွဲ"],["Result","ရီဇတ်","ရလဒ်"],["Change","ချိန်းဂျ်","အပြောင်းအလဲ"],["Morning","မောနင်း","မနက်"],["Reason","ရီးဇန်","အကြောင်းရင်း"],["Research","ရီဆာ့ချ်","သုတေသန"],["Girl","ဂါးလ်","မိန်းကလေး"],["Guy","ဂိုင်","ယောက်ျားလေး"],["Moment","မိုးမင့်","အခိုက်အတန့်"],["Air","အဲယား","လေ"],["Teacher","တီးချာ","ဆရာ/ဆရာမ"],["Force","ဖော့စ်","အင်အား"],["Education","အက်ဂျူကေးရှင်း","ပညာရေး"]],
-p:[["I","ကျွန်တော်","I am a student."],["You","သင်","You are my friend."],["He","သူ(ယောက်ျား)","He is a doctor."],["She","သူမ","She is a teacher."],["It","အဲဒါ","It is a book."],["We","ကျွန်တော်တို့","We are learning English."],["They","သူတို့","They play football."],["Me","ကျွန်တော့်ကို","Give me a pen."],["Him","သူ့ကို","I saw him."],["Her","သူမကို","I called her."],["Us","ကျွန်တော်တို့ကို","Help us."],["Them","သူတို့ကို","I know them."],["My","ကျွန်တော့်ရဲ့","This is my book."],["Your","သင့်ရဲ့","This is your pen."],["His","သူ့ရဲ့","His name is Aung."],["Our","ကျွန်တော်တို့ရဲ့","Our school is new."],["Their","သူတို့ရဲ့","Their car is red."],["This","ဒါ","This is my bag."],["That","ဟိုဟာ","That is a tree."],["These","ဒါတွေ","These are apples."],["Those","ဟိုဟာတွေ","Those are birds."],["Who","ဘယ်သူ","Who is he?"],["What","ဘာ","What is this?"],["Which","ဘယ်ဟာ","Which is yours?"],["Someone","တစ်စုံတစ်ယောက်","Someone is at the door."],["Everyone","လူတိုင်း","Everyone likes music."],["Nothing","ဘာမှမရှိ","Nothing is here."],["Everything","အရာအားလုံး","Everything is ready."],["Anything","ဘာမဆို","Do you need anything?"]],
-v:[["Eat","Ate","Eaten","စားသည်"],["Drink","Drank","Drunk","သောက်သည်"],["Go","Went","Gone","သွားသည်"],["Come","Came","Come","လာသည်"],["Sleep","Slept","Slept","အိပ်သည်"],["Wake","Woke","Woken","နိုးသည်"],["Walk","Walked","Walked","လမ်းလျှောက်သည်"],["Run","Ran","Run","ပြေးသည်"],["Sit","Sat","Sat","ထိုင်သည်"],["Stand","Stood","Stood","ရပ်သည်"],["Work","Worked","Worked","အလုပ်လုပ်သည်"],["Play","Played","Played","ကစားသည်"],["Cook","Cooked","Cooked","ချက်ပြုတ်သည်"],["Wash","Washed","Washed","ဆေးကြောသည်"],["Clean","Cleaned","Cleaned","သန့်ရှင်းသည်"],["Open","Opened","Opened","ဖွင့်သည်"],["Close","Closed","Closed","ပိတ်သည်"],["Stop","Stopped","Stopped","ရပ်သည်"],["Start","Started","Started","စတင်သည်"],["Wait","Waited","Waited","စောင့်သည်"],["Read","Read","Read","ဖတ်သည်"],["Write","Wrote","Written","ရေးသည်"],["Speak","Spoke","Spoken","ပြောသည်"],["Listen","Listened","Listened","နားထောင်သည်"],["Hear","Heard","Heard","ကြားသည်"],["See","Saw","Seen","မြင်သည်"],["Look","Looked","Looked","ကြည့်သည်"],["Watch","Watched","Watched","စောင့်ကြည့်သည်"],["Learn","Learned","Learned","သင်ယူသည်"],["Teach","Taught","Taught","သင်ကြားသည်"],["Ask","Asked","Asked","မေးသည်"],["Answer","Answered","Answered","ဖြေသည်"],["Tell","Told","Told","ပြောပြသည်"],["Say","Said","Said","ပြောသည်"],["Call","Called","Called","ဖုန်းခေါ်သည်"],["Show","Showed","Shown","ပြသည်"],["Repeat","Repeated","Repeated","ထပ်ပြောသည်"],["Understand","Understood","Understood","နားလည်သည်"],["Remember","Remembered","Remembered","မှတ်မိသည်"],["Buy","Bought","Bought","ဝယ်သည်"],["Sell","Sold","Sold","ရောင်းသည်"],["Give","Gave","Given","ပေးသည်"],["Take","Took","Taken","ယူသည်"],["Make","Made","Made","ပြုလုပ်သည်"],["Do","Did","Done","လုပ်သည်"],["Build","Built","Built","တည်ဆောက်သည်"],["Fix","Fixed","Fixed","ပြင်ဆင်သည်"],["Carry","Carried","Carried","သယ်ဆောင်သည်"],["Move","Moved","Moved","ရွှေ့သည်"],["Bring","Brought","Brought","ယူလာသည်"],["Send","Sent","Sent","ပို့သည်"],["Find","Found","Found","ရှာတွေ့သည်"],["Search","Searched","Searched","ရှာဖွေသည်"],["Use","Used","Used","အသုံးပြုသည်"],["Cut","Cut","Cut","ဖြတ်သည်"],["Put","Put","Put","ထားသည်"],["Hold","Held","Held","ကိုင်ထားသည်"],["Wear","Wore","Worn","ဝတ်ဆင်သည်"],["Drive","Drove","Driven","မောင်းနှင်သည်"],["Love","Loved","Loved","ချစ်သည်"],["Like","Liked","Liked","နှစ်သက်သည်"],["Hate","Hated","Hated","မုန်းသည်"],["Want","Wanted","Wanted","လိုချင်သည်"],["Need","Needed","Needed","လိုအပ်သည်"],["Know","Knew","Known","သိသည်"],["Think","Thought","Thought","စဉ်းစားသည်"],["Believe","Believed","Believed","ယုံကြည်သည်"],["Feel","Felt","Felt","ခံစားသည်"],["Hope","Hoped","Hoped","မျှော်လင့်သည်"],["Try","Tried","Tried","ကြိုးစားသည်"],["Choose","Chose","Chosen","ရွေးချယ်သည်"],["Decide","Decided","Decided","ဆုံးဖြတ်သည်"],["Plan","Planned","Planned","အစီအစဉ်ဆွဲသည်"],["Forget","Forgot","Forgotten","မေ့သည်"],["Enjoy","Enjoyed","Enjoyed","ပျော်မြူးသည်"],["Worry","Worried","Worried","စိုးရိမ်သည်"],["Smile","Smiled","Smiled","ပြုံးသည်"],["Laugh","Laughed","Laughed","ရယ်သည်"],["Cry","Cried","Cried","ငိုသည်"],["Meet","Met","Met","တွေ့ဆုံသည်"],["Visit","Visited","Visited","လည်ပတ်သည်"],["Travel","Travelled","Travelled","ခရီးသွားသည်"],["Leave","Left","Left","ထွက်ခွာသည်"],["Arrive","Arrived","Arrived","ရောက်ရှိသည်"],["Stay","Stayed","Stayed","နေထိုင်သည်"],["Live","Lived","Lived","နေထိုင်သည်"],["Die","Died","Died","သေဆုံးသည်"],["Grow","Grew","Grown","ကြီးထွားသည်"],["Change","Changed","Changed","ပြောင်းလဲသည်"],["Rain","Rained","Rained","မိုးရွာသည်"],["Fall","Fell","Fallen","ကျသည်"],["Break","Broke","Broken","ကွဲသည်"],["Win","Won","Won","အနိုင်ရသည်"],["Lose","Lost","Lost","ရှုံးသည်"],["Pay","Paid","Paid","ပေးချေသည်"],["Save","Saved","Saved","သိမ်းဆည်းသည်"],["Check","Checked","Checked","စစ်ဆေးသည်"],["Turn","Turned","Turned","လှည့်သည်"],["Help","Helped","Helped","ကူညီသည်"]],
-a:[["Good","ဂွတ်ဒ်","ကောင်းသော"],["Bad","ဘက်ဒ်","ဆိုးသော"],["Big","ဘစ်ဂ်","ကြီးသော"],["Small","စမောလ်","သေးသော"],["New","နျူး","အသစ်သော"],["Old","အိုးလ်ဒ်","ဟောင်းသော"],["Happy","ဟက်ပီ","ပျော်ရွှင်သော"],["Sad","ဆက်ဒ်","ဝမ်းနည်းသော"],["Fast","ဖက်စ်တ်","မြန်သော"],["Slow","စလိုး","နှေးသော"],["Hot","ဟော့တ်","ပူသော"],["Cold","ကိုးလ်ဒ်","အေးသော"],["Tall","တောလ်","မြင့်သော"],["Short","ရှော့တ်","တိုသော"],["Long","လောင်း","ရှည်သော"],["Easy","အီးဇီ","လွယ်သော"],["Hard","ဟာ့ဒ်","ခက်သော"],["Clean","ကလင်း","သန့်ရှင်းသော"],["Dirty","ဒါတီ","ညစ်ပတ်သော"],["Rich","ရစ်ချ်","ချမ်းသာသော"],["Poor","ပူးယား","ဆင်းရဲသော"],["Strong","စထရောင်း","သန်မာသော"],["Weak","ဝီးခ်","အားနည်းသော"],["Young","ယန်း","ငယ်သော"],["Beautiful","ဗျူးတီဖူးလ်","လှပသော"],["Ugly","အတ်ဂလီ","အရုပ်ဆိုးသော"],["Kind","ကိုင်ဒ်","ကြင်နာသော"],["Brave","ဘရေဗ်","ရဲရင့်သော"],["Smart","စမာ့တ်","တော်သော"],["Lazy","လေဇီ","ပျင်းသော"],["Busy","ဘစ်ဇီ","အလုပ်များသော"],["Free","ဖရီး","လွတ်လပ်သော"],["Full","ဖူးလ်","ပြည့်သော"],["Empty","အမ်တီ","ဗလာဖြစ်သော"],["High","ဟိုင်","မြင့်သော"],["Low","လိုး","နိမ့်သော"],["Near","နီးယား","နီးသော"],["Far","ဖား","ဝေးသော"],["Right","ရိုက်တ်","မှန်သော"],["Wrong","ရောင်း","မှားသော"],["True","ထရူး","မှန်ကန်သော"],["False","ဖော့စ်","မှားယွင်းသော"],["Same","ဆေးမ်","တူညီသော"],["Different","ဒစ်ဖရင့်","ကွဲပြားသော"],["Early","အာလီ","စောသော"],["Late","လေ့တ်","နောက်ကျသော"],["Wet","ဝက်တ်","စိုစွတ်သော"],["Dry","ဒရိုင်","ခြောက်သော"],["Dark","ဒါ့ခ်","မှောင်သော"],["Light","လိုက်တ်","လင်းသော"],["Heavy","ဟဲဗီ","လေးသော"],["Soft","ဆော့ဖ်","ပျော့သော"],["Hard","ဟာ့ဒ်","မာသော"],["Loud","လောက်ဒ်","ကျယ်သော"],["Quiet","ကွိုင်းယက်","တိတ်ဆိတ်သော"],["Safe","ဆေးဖ်","ဘေးကင်းသော"],["Dangerous","ဒိန်းဂျားရက်","အန္တရာယ်ရှိသော"],["Famous","ဖေးမက်စ်","ကျော်ကြားသော"],["Important","အင်ပေါ်တန့်","အရေးကြီးသော"],["Interesting","အင်တရက်စတင်","စိတ်ဝင်စားဖွယ်"],["Boring","ဘောရင်","ပျင်းစရာ"],["Delicious","ဒလီရှင်း","အရသာရှိသော"],["Expensive","အက်စပဲန်ဆစ်ဗ်","ဈေးကြီးသော"],["Cheap","ချီးပ်","ဈေးပေါသော"],["Open","အိုးပန်","ပွင့်သော"],["Closed","ကလိုးဇ်","ပိတ်သော"],["Wide","ဝိုက်ဒ်","ကျယ်သော"],["Narrow","နဲရိုး","ကျဉ်းမြောင်းသော"],["Deep","ဒီးပ်","နက်သော"],["Shallow","ရှယ်လိုး","တိမ်သော"],["Sweet","စဝီးတ်","ချိုသော"],["Sour","ဆောင်","ချဉ်သော"],["Salty","ဆောလ်တီ","ငန်သော"],["Spicy","စပိုင်စီ","စပ်သော"],["Tasty","တေးစတီ","အရသာရှိသော"],["Fresh","ဖရက်ရှ်","လတ်ဆတ်သော"],["Funny","ဖန်နီ","ရယ်စရာကောင်းသော"],["Serious","ဆီးရီးယပ်စ်","ပြင်းထန်သော"],["Polite","ပလိုက်တ်","ယဉ်ကျေးသော"],["Rude","ရူးဒ်","ရိုင်းစိုင်းသော"],["Honest","အောနက်စ်","ရိုးသားသော"],["Careful","ကဲယားဖူးလ်","သတိထားသော"],["Careless","ကဲယားလက်","ပေါ့ဆသော"],["Useful","ယူးစဖူးလ်","အသုံးဝင်သော"],["Useless","ယူးစလက်","အသုံးမဝင်သော"],["Friendly","ဖရင့်လီ","ဖော်ရွေသော"],["Lucky","လက်ကီ","ကံကောင်းသော"],["Unlucky","အန်လက်ကီ","ကံမကောင်းသော"],["Simple","ဆင်းပယ်","ရိုးရှင်းသော"],["Modern","မော်ဒန်","ခေတ်မီသော"],["Traditional","ထရာဒီရှင်နယ်","ရိုးရာဖြစ်သော"],["Common","ကောမွန်","သာမန်ဖြစ်သော"],["Special","စပဲရှယ်","ထူးခြားသော"],["Perfect","ပါဖက်တ်","ပြီးပြည့်စုံသော"],["Ready","ရက်ဒီ","အသင့
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
