@@ -1,144 +1,888 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My English Learning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English - Myanmar Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{font-family:'Pyidaungsu','Myanmar Text',Arial,sans-serif;background:#f3f5fa;color:#222;margin:0;padding:15px}
-header{background:#173b70;color:white;padding:20px;border-radius:12px;text-align:center;margin-bottom:12px}
-h2{color:#173b70;margin-top:0}
-nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
-button{padding:10px 12px;border:0;border-radius:8px;background:#2563eb;color:white;cursor:pointer;font-size:14px}
-section{display:none;background:white;padding:15px;border-radius:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-section.active{display:block}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-td,th{border:1px solid #ddd;padding:7px;text-align:left}
-th{background:#eaf1ff;color:#173b70}
-tr:nth-child(even){background:#fafbff}
-input{padding:10px;width:95%;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:14px}
-</style>
-</head>
-<body>
-<header>
-<h1>My English Learning</h1>
-<p>အခြေခံကနေ အင်္ဂလိပ်စာ လေ့လာကြမယ်</p>
-</header>
-<nav>
-<button onclick="show('home')">မူလစာမျက်နှာ</button>
-<button onclick="show('noun')">Noun 100</button>
-<button onclick="show('pronoun')">Pronoun</button>
-<button onclick="show('verb')">Verb 100</button>
-<button onclick="show('adj')">Adjective 100</button>
-<button onclick="show('adv')">Adverb 100</button>
-<button onclick="show('prep')">Preposition</button>
-<button onclick="show('conj')">Conjunction</button>
-<button onclick="show('interj')">Interjection</button>
-</nav>
-<section id="home" class="active">
-<h2>ကြိုဆိုပါတယ်</h2>
-<p>အင်္ဂလိပ်စာကို အခြေခံကနေ တစ်ဆင့်ချင်း လေ့လာကြမယ်။</p>
-<p>အပေါ်က ခလုတ်တွေကို နှိပ်ပြီး ဝါစင်္ဂ ၈ မျိုးကို လေ့လာပါ။</p>
-</section>
-<section id="noun">
-<h2>Noun (နာမ် ၁၀၀)</h2>
-<input id="ns" placeholder="ရှာရန်" oninput="rN()">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="nr"></tbody></table>
-</section>
-<section id="pronoun">
-<h2>Pronoun (နာမ်စား)</h2>
-<table><thead><tr><th>Pronoun</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="pr"></tbody></table>
-</section>
-<section id="verb">
-<h2>Verb (ကြိယာ ၁၀၀)</h2>
-<input id="vs" placeholder="ရှာရန်" oninput="rV()">
-<table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="vr"></tbody></table>
-</section>
-<section id="adj">
-<h2>Adjective (၁၀၀)</h2>
-<input id="as" placeholder="ရှာရန်" oninput="rA()">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="ar"></tbody></table>
-</section>
-<section id="adv">
-<h2>Adverb (၁၀၀)</h2>
-<input id="ds" placeholder="ရှာရန်" oninput="rD()">
-<table><thead><tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr></thead><tbody id="dr"></tbody></table>
-</section>
-<section id="prep">
-<h2>Preposition (ဝိဘတ်)</h2>
-<table><thead><tr><th>Preposition</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="ppr"></tbody></table>
-</section>
-<section id="conj">
-<h2>Conjunction (စကားဆက်)</h2>
-<table><thead><tr><th>Conjunction</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="cr"></tbody></table>
-</section>
-<section id="interj">
-<h2>Interjection (အာမေဍိတ်)</h2>
-<table><thead><tr><th>Interjection</th><th>အဓိပ္ပာယ်</th><th>ဥပမာ</th></tr></thead><tbody id="ir"></tbody></table>
-</section>
-<script src="data.js"></script>
-<script>
-function show(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+* {
+  box-sizing: border-box;
 }
-function rN(){let q=document.getElementById('ns').value.toLowerCase();document.getElementById('nr').innerHTML=nouns.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
-function rV(){let q=document.getElementById('vs').value.toLowerCase();document.getElementById('vr').innerHTML=verbs.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
-function rA(){let q=document.getElementById('as').value.toLowerCase();document.getElementById('ar').innerHTML=adjs.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
-function rD(){let q=document.getElementById('ds').value.toLowerCase();document.getElementById('dr').innerHTML=advs.filter(w=>w.join(' ').toLowerCase().includes(q)).map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
-document.getElementById('pr').innerHTML=pronouns.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
-document.getElementById('ppr').innerHTML=preps.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
-document.getElementById('cr').innerHTML=conjs.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
-document.getElementById('ir').innerHTML=interjs.map(w=>'<tr>'+w.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
-rN();rV();rA();rD();
-</script>
-</body>
-</html>
-const nouns=[
-<!DOCTYPE html>
-<html lang="my">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My English Learning</title>
-<style>
-body{font-family:'Pyidaungsu','Myanmar Text',Arial,sans-serif;background:#f3f5fa;margin:0;padding:15px}
-header{background:#173b70;color:#fff;padding:15px;border-radius:12px;text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff}
-th,td{border:1px solid #ccc;padding:7px;text-align:left}
-th{background:#2563eb;color:#fff}
-tr:nth-child(even){background:#f9f9f9}
+
+body {
+  margin: 0;
+  background: #f3f6fb;
+  color: #172033;
+  font-family: "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #173b70, #2867a8);
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 23px;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+main {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 0 12px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tab {
+  border: 1px solid #d8e0ec;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tab small {
+  display: block;
+  font-size: 11px;
+}
+
+.tab.active {
+  background: #1f5d9c;
+  color: white;
+}
+
+.panel {
+  display: none;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel h2 {
+  font-size: 18px;
+}
+
+.search {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #e5eaf0;
+  text-align: left;
+}
+
+th {
+  background: #edf3fa;
+  color: #24486e;
+}
+
+tr:nth-child(even) {
+  background: #fafcff;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #778397;
+}
+
+@media(max-width: 560px) {
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .panel {
+    padding: 10px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>My English Learning</h1>
-<p>အခြေခံကနေ အင်္ဂလိပ်စာ လေ့လာကြမယ်</p>
+  <h1>English - မြန်မာ</h1>
+  <p>Parts of Speech Vocabulary Learning</p>
 </header>
 
-<h2>Noun (နာမ်)</h2>
-<table>
-<tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr>
-<tr><td>Time</td><td>တိုင်းမ်</td><td>အချိန်</td></tr>
-<tr><td>Year</td><td>ယီးယား</td><td>နှစ်</td></tr>
-<tr><td>People</td><td>ပီးပယ်</td><td>လူများ</td></tr>
-<tr><td>Way</td><td>ဝေး</td><td>လမ်း</td></tr>
-<tr><td>Day</td><td>ဒေး</td><td>နေ့</td></tr>
-<tr><td>Man</td><td>မန်</td><td>လူ/ယောက်ျား</td></tr>
-<tr><td>Thing</td><td>သင်း</td><td>အရာ</td></tr>
-<tr><td>Woman</td><td>ဝူးမန်</td><td>မိန်းမ</td></tr>
-<tr><td>Life</td><td>လိုက်ဖ်</td><td>ဘဝ</td></tr>
-<tr><td>Child</td><td>ချိုင်းလ်ဒ်</td><td>ကလေး</td></tr>
-<tr><td>World</td><td>ဝေါလ်ဒ်</td><td>ကမ္ဘာ</td></tr>
-<tr><td>School</td><td>စကူးလ်</td><td>ကျောင်း</td></tr>
-<tr><td>Family</td><td>ဖားမလီ</td><td>မိသားစု</td></tr>
-<tr><td>Student</td><td>စတူးဒင့်</td><td>ကျောင်းသား</td></tr>
-<tr><td>Country</td><td>ကန်ထရီ</td><td>နိုင်ငံ</td></tr>
-<tr><td>Water</td><td>ဝေါ်တာ</td><td>ရေ</td></tr>
-<tr><td>Book</td><td>ဘွတ်ခ်</td><td>စာအုပ်</td></tr>
-<tr><td>Teacher</td><td>တီးချာ</td><td>ဆရာ/ဆရာမ</td></tr>
-</table>
+<main>
 
+<nav class="tabs" id="tabs"></nav>
+
+<div id="content"></div>
+
+</main>
+
+<footer>
+  English - Myanmar Learning
+</footer>
+
+<script>
+
+const lessons = [
+
+{
+name: "Noun",
+myanmar: "နာမ်",
+words: [
+["person","လူ"],
+["man","အမျိုးသား"],
+["woman","အမျိုးသမီး"],
+["boy","ယောက်ျားလေး"],
+["girl","မိန်းကလေး"],
+["child","ကလေး"],
+["baby","ကလေးငယ်"],
+["father","အဖေ"],
+["mother","အမေ"],
+["parent","မိဘ"],
+["brother","အစ်ကို / မောင်"],
+["sister","အစ်မ / ညီမ"],
+["family","မိသားစု"],
+["friend","သူငယ်ချင်း"],
+["teacher","ဆရာ / ဆရာမ"],
+["student","ကျောင်းသား"],
+["doctor","ဆရာဝန်"],
+["nurse","သူနာပြု"],
+["worker","အလုပ်သမား"],
+["farmer","လယ်သမား"],
+["house","အိမ်"],
+["room","အခန်း"],
+["door","တံခါး"],
+["window","ပြတင်းပေါက်"],
+["table","စားပွဲ"],
+["chair","ကုလားထိုင်"],
+["bed","အိပ်ရာ"],
+["book","စာအုပ်"],
+["pen","ဘောပင်"],
+["paper","စက္ကူ"],
+["school","ကျောင်း"],
+["classroom","စာသင်ခန်း"],
+["office","ရုံး"],
+["shop","ဆိုင်"],
+["market","ဈေး"],
+["city","မြို့"],
+["village","ရွာ"],
+["country","နိုင်ငံ"],
+["road","လမ်း"],
+["car","ကား"],
+["bus","ဘတ်စ်ကား"],
+["train","ရထား"],
+["bicycle","စက်ဘီး"],
+["motorcycle","ဆိုင်ကယ်"],
+["phone","ဖုန်း"],
+["computer","ကွန်ပျူတာ"],
+["food","အစားအစာ"],
+["rice","ထမင်း / ဆန်"],
+["bread","ပေါင်မုန့်"],
+["water","ရေ"],
+["milk","နို့"],
+["coffee","ကော်ဖီ"],
+["tea","လက်ဖက်ရည်"],
+["fruit","သစ်သီး"],
+["apple","ပန်းသီး"],
+["banana","ငှက်ပျောသီး"],
+["orange","လိမ္မော်သီး"],
+["vegetable","ဟင်းသီးဟင်းရွက်"],
+["meat","အသား"],
+["fish","ငါး"],
+["egg","ကြက်ဥ"],
+["morning","မနက်"],
+["afternoon","နေ့လယ်"],
+["evening","ညနေ"],
+["night","ည"],
+["day","နေ့"],
+["week","ရက်သတ္တပတ်"],
+["month","လ"],
+["year","နှစ်"],
+["time","အချိန်"],
+["money","ငွေ"],
+["work","အလုပ်"],
+["job","အလုပ်အကိုင်"],
+["language","ဘာသာစကား"],
+["word","စကားလုံး"],
+["name","နာမည်"],
+["question","မေးခွန်း"],
+["answer","အဖြေ"],
+["idea","အကြံဉာဏ်"],
+["story","ဇာတ်လမ်း"],
+["picture","ပုံ"],
+["music","ဂီတ"],
+["song","သီချင်း"],
+["movie","ရုပ်ရှင်"],
+["game","ဂိမ်း"],
+["weather","ရာသီဥတု"],
+["rain","မိုး"],
+["sun","နေ"],
+["moon","လ"],
+["star","ကြယ်"],
+["sky","ကောင်းကင်"],
+["tree","သစ်ပင်"],
+["flower","ပန်း"],
+["animal","တိရစ္ဆာန်"],
+["dog","ခွေး"],
+["cat","ကြောင်"],
+["bird","ငှက်"],
+["hand","လက်"],
+["head","ဦးခေါင်း"]
+]
+},
+
+{
+name: "Pronoun",
+myanmar: "နာမ်စား",
+words: [
+["I","ကျွန်တော် / ကျွန်မ"],
+["you","သင် / မင်း"],
+["he","သူ (အမျိုးသား)"],
+["she","သူ (အမျိုးသမီး)"],
+["it","အဲဒါ"],
+["we","ကျွန်တော်တို့"],
+["they","သူတို့"],
+["me","ကျွန်တော့်ကို"],
+["him","သူ့ကို"],
+["her","သူမကို"],
+["us","ကျွန်တော်တို့ကို"],
+["them","သူတို့ကို"],
+["my","ကျွန်တော့်၏"],
+["your","သင့်၏"],
+["his","သူ့၏"],
+["its","၎င်း၏"],
+["our","ကျွန်တော်တို့၏"],
+["their","သူတို့၏"],
+["mine","ကျွန်တော့်ဟာ"],
+["yours","သင့်ဟာ"],
+["hers","သူမဟာ"],
+["ours","ကျွန်တော်တို့ဟာ"],
+["theirs","သူတို့ဟာ"],
+["myself","ကိုယ့်ကိုယ်ကို"],
+["yourself","သင့်ကိုယ်သင်"],
+["himself","သူ့ကိုယ်သူ"],
+["herself","သူမကိုယ်တိုင်"],
+["itself","၎င်းကိုယ်တိုင်"],
+["ourselves","ကျွန်တော်တို့ကိုယ်တိုင်"],
+["themselves","သူတို့ကိုယ်တိုင်"],
+["this","ဤအရာ"],
+["that","ထိုအရာ"],
+["these","ဤအရာများ"],
+["those","ထိုအရာများ"],
+["who","ဘယ်သူ"],
+["whom","ဘယ်သူ့ကို"],
+["whose","ဘယ်သူ၏"],
+["which","ဘယ်ဟာ"],
+["what","ဘာ"],
+["someone","တစ်စုံတစ်ယောက်"],
+["somebody","တစ်စုံတစ်ယောက်"],
+["something","တစ်စုံတစ်ခု"],
+["anyone","မည်သူမဆို"],
+["anybody","မည်သူမဆို"],
+["anything","မည်သည့်အရာမဆို"],
+["everyone","လူတိုင်း"],
+["everybody","လူတိုင်း"],
+["everything","အရာအားလုံး"],
+["no one","ဘယ်သူမှ မ"],
+["nobody","ဘယ်သူမှ မ"],
+["nothing","ဘာမှ မ"],
+["one","တစ်ယောက် / တစ်ခု"],
+["ones","အရာများ"],
+["each","တစ်ခုစီ"],
+["either","နှစ်ခုထဲမှ တစ်ခု"],
+["neither","နှစ်ခုလုံး မဟုတ်"],
+["both","နှစ်ခုလုံး"],
+["all","အားလုံး"],
+["some","အချို့"],
+["any","မည်သည့်"],
+["many","အများအပြား"],
+["few","အနည်းငယ်"],
+["several","အတော်များများ"],
+["another","နောက်တစ်ခု"],
+["other","အခြား"],
+["others","အခြားသူများ"],
+["such","ထိုကဲ့သို့သော"],
+["none","တစ်ခုမှ မရှိ"],
+["much","များစွာ"],
+["little","အနည်းငယ်"]
+]
+},
+
+{
+name: "Verb",
+myanmar: "ကြိယာ",
+words: [
+["be","ဖြစ်သည်"],
+["have","ရှိသည်"],
+["do","လုပ်သည်"],
+["say","ပြောသည်"],
+["go","သွားသည်"],
+["come","လာသည်"],
+["get","ရရှိသည်"],
+["make","ပြုလုပ်သည်"],
+["know","သိသည်"],
+["think","စဉ်းစားသည်"],
+["take","ယူသည်"],
+["see","မြင်သည်"],
+["want","လိုချင်သည်"],
+["use","အသုံးပြုသည်"],
+["find","ရှာတွေ့သည်"],
+["give","ပေးသည်"],
+["tell","ပြောပြသည်"],
+["work","အလုပ်လုပ်သည်"],
+["call","ခေါ်သည်"],
+["try","ကြိုးစားသည်"],
+["ask","မေးသည်"],
+["need","လိုအပ်သည်"],
+["feel","ခံစားသည်"],
+["become","ဖြစ်လာသည်"],
+["leave","ထွက်ခွာသည်"],
+["put","ထားသည်"],
+["mean","အဓိပ္ပာယ်ရသည်"],
+["keep","သိမ်းထားသည်"],
+["let","ခွင့်ပြုသည်"],
+["begin","စတင်သည်"],
+["seem","ထင်ရသည်"],
+["help","ကူညီသည်"],
+["talk","စကားပြောသည်"],
+["turn","လှည့်သည်"],
+["start","စတင်သည်"],
+["show","ပြသသည်"],
+["hear","ကြားသည်"],
+["play","ကစားသည်"],
+["run","ပြေးသည်"],
+["move","ရွှေ့သည်"],
+["live","နေထိုင်သည်"],
+["believe","ယုံကြည်သည်"],
+["bring","ယူလာသည်"],
+["happen","ဖြစ်ပျက်သည်"],
+["write","ရေးသည်"],
+["sit","ထိုင်သည်"],
+["stand","မတ်တတ်ရပ်သည်"],
+["lose","ဆုံးရှုံးသည်"],
+["pay","ပေးချေသည်"],
+["meet","တွေ့ဆုံသည်"],
+["include","ပါဝင်သည်"],
+["continue","ဆက်လုပ်သည်"],
+["set","သတ်မှတ်သည်"],
+["learn","သင်ယူသည်"],
+["change","ပြောင်းလဲသည်"],
+["lead","ဦးဆောင်သည်"],
+["understand","နားလည်သည်"],
+["watch","ကြည့်သည်"],
+["follow","လိုက်နာသည်"],
+["stop","ရပ်သည်"],
+["create","ဖန်တီးသည်"],
+["speak","စကားပြောသည်"],
+["read","ဖတ်သည်"],
+["allow","ခွင့်ပြုသည်"],
+["add","ပေါင်းထည့်သည်"],
+["spend","သုံးစွဲသည်"],
+["grow","ကြီးထွားသည်"],
+["open","ဖွင့်သည်"],
+["walk","လမ်းလျှောက်သည်"],
+["win","အနိုင်ရသည်"],
+["offer","ကမ်းလှမ်းသည်"],
+["remember","မှတ်မိသည်"],
+["love","ချစ်သည်"],
+["consider","စဉ်းစားသည်"],
+["appear","ပေါ်လာသည်"],
+["buy","ဝယ်သည်"],
+["wait","စောင့်သည်"],
+["serve","ဝန်ဆောင်မှုပေးသည်"],
+["die","သေဆုံးသည်"],
+["send","ပို့သည်"],
+["expect","မျှော်လင့်သည်"],
+["build","တည်ဆောက်သည်"],
+["stay","နေသည်"],
+["fall","ကျသည်"],
+["cut","ဖြတ်သည်"],
+["reach","ရောက်ရှိသည်"],
+["remain","ကျန်ရှိသည်"],
+["suggest","အကြံပြုသည်"],
+["raise","မြှင့်တင်သည်"],
+["pass","ဖြတ်သန်းသည်"],
+["sell","ရောင်းသည်"],
+["require","လိုအပ်သည်"],
+["report","အစီရင်ခံသည်"],
+["decide","ဆုံးဖြတ်သည်"],
+["pull","ဆွဲသည်"],
+["return","ပြန်လာသည်"],
+["explain","ရှင်းပြသည်"],
+["hope","မျှော်လင့်သည်"],
+["eat","စားသည်"],
+["drink","သောက်သည်"]
+]
+},
+
+{
+name: "Adjective",
+myanmar: "နာမဝိသေသန",
+words: [
+["good","ကောင်းသော"],
+["bad","မကောင်းသော"],
+["big","ကြီးသော"],
+["small","သေးငယ်သော"],
+["long","ရှည်သော"],
+["short","တိုသော"],
+["tall","အရပ်မြင့်သော"],
+["low","နိမ့်သော"],
+["high","မြင့်သော"],
+["new","အသစ်ဖြစ်သော"],
+["old","ဟောင်းသော"],
+["young","ငယ်ရွယ်သော"],
+["beautiful","လှပသော"],
+["ugly","ရုပ်ဆိုးသော"],
+["happy","ပျော်ရွှင်သော"],
+["sad","ဝမ်းနည်းသော"],
+["angry","စိတ်ဆိုးသော"],
+["kind","ကြင်နာသော"],
+["nice","ကောင်းမွန်သော"],
+["friendly","ဖော်ရွေသော"],
+["clever","ဉာဏ်ကောင်းသော"],
+["smart","ထက်မြက်သော"],
+["stupid","မိုက်မဲသော"],
+["easy","လွယ်ကူသော"],
+["difficult","ခက်ခဲသော"],
+["hard","မာသော"],
+["soft","ပျော့ပျောင်းသော"],
+["strong","သန်မာသော"],
+["weak","အားနည်းသော"],
+["fast","မြန်သော"],
+["slow","နှေးသော"],
+["hot","ပူသော"],
+["cold","အေးသော"],
+["warm","နွေးသော"],
+["cool","အေးမြသော"],
+["clean","သန့်ရှင်းသော"],
+["dirty","ညစ်ပတ်သော"],
+["rich","ချမ်းသာသော"],
+["poor","ဆင်းရဲသော"],
+["expensive","ဈေးကြီးသော"],
+["cheap","ဈေးပေါသော"],
+["important","အရေးကြီးသော"],
+["useful","အသုံးဝင်သော"],
+["useless","အသုံးမဝင်သော"],
+["interesting","စိတ်ဝင်စားဖွယ်ကောင်းသော"],
+["boring","ငြီးငွေ့ဖွယ်ကောင်းသော"],
+["funny","ရယ်စရာကောင်းသော"],
+["serious","အလေးအနက်ထားသော"],
+["quiet","တိတ်ဆိတ်သော"],
+["noisy","ဆူညံသော"],
+["bright","တောက်ပသော"],
+["dark","မှောင်သော"],
+["light","ပေါ့သော"],
+["heavy","လေးသော"],
+["full","ပြည့်သော"],
+["empty","ဗလာဖြစ်သော"],
+["wet","စိုသော"],
+["dry","ခြောက်သော"],
+["safe","လုံခြုံသော"],
+["dangerous","အန္တရာယ်ရှိသော"],
+["healthy","ကျန်းမာသော"],
+["sick","နေမကောင်းသော"],
+["hungry","ဆာလောင်သော"],
+["thirsty","ရေဆာသော"],
+["tired","ပင်ပန်းသော"],
+["busy","အလုပ်များသော"],
+["free","အားလပ်သော"],
+["ready","အဆင်သင့်ဖြစ်သော"],
+["careful","သတိထားသော"],
+["careless","ပေါ့ဆသော"],
+["polite","ယဉ်ကျေးသော"],
+["rude","ရိုင်းစိုင်းသော"],
+["honest","ရိုးသားသော"],
+["brave","ရဲရင့်သော"],
+["afraid","ကြောက်သော"],
+["famous","ကျော်ကြားသော"],
+["popular","လူကြိုက်များသော"],
+["special","ထူးခြားသော"],
+["different","ကွဲပြားသော"],
+["same","တူညီသော"],
+["possible","ဖြစ်နိုင်သော"],
+["impossible","မဖြစ်နိုင်သော"],
+["true","မှန်ကန်သော"],
+["false","မမှန်သော"],
+["right","မှန်သော"],
+["wrong","မှားသော"],
+["early","စောသော"],
+["late","နောက်ကျသော"],
+["first","ပထမဖြစ်သော"],
+["last","နောက်ဆုံးဖြစ်သော"],
+["next","နောက်လာမည့်"],
+["simple","ရိုးရှင်းသော"],
+["modern","ခေတ်မီသော"],
+["traditional","ရိုးရာဖြစ်သော"],
+["sweet","ချိုသော"],
+["sour","ချဉ်သော"],
+["bitter","ခါးသော"],
+["salty","ငန်သော"]
+]
+},
+
+{
+name: "Adverb",
+myanmar: "ကြိယာဝိသေသန",
+words: [
+["always","အမြဲတမ်း"],
+["usually","များသောအားဖြင့်"],
+["often","မကြာခဏ"],
+["sometimes","တစ်ခါတစ်ရံ"],
+["rarely","ရှားရှားပါးပါး"],
+["never","ဘယ်တော့မှ မ"],
+["soon","မကြာမီ"],
+["now","ယခု"],
+["then","ထိုအခါ"],
+["today","ယနေ့"],
+["yesterday","မနေ့က"],
+["tomorrow","မနက်ဖြန်"],
+["here","ဒီမှာ"],
+["there","ဟိုမှာ"],
+["everywhere","နေရာတိုင်း"],
+["somewhere","တစ်နေရာရာမှာ"],
+["inside","အတွင်းမှာ"],
+["outside","အပြင်မှာ"],
+["upstairs","အပေါ်ထပ်မှာ"],
+["downstairs","အောက်ထပ်မှာ"],
+["very","အလွန်"],
+["too","လွန်စွာ"],
+["quite","အတော်အသင့်"],
+["almost","နီးပါး"],
+["enough","လုံလောက်စွာ"],
+["really","တကယ်ပင်"],
+["perhaps","ဖြစ်ကောင်း"],
+["maybe","ဖြစ်နိုင်သည်"],
+["certainly","သေချာပေါက်"],
+["probably","ဖြစ်နိုင်ခြေများစွာဖြင့်"],
+["quickly","မြန်မြန်"],
+["slowly","ဖြည်းဖြည်း"],
+["carefully","ဂရုတစိုက်"],
+["easily","လွယ်လွယ်ကူကူ"],
+["happily","ပျော်ရွှင်စွာ"],
+["sadly","ဝမ်းနည်းစွာ"],
+["quietly","တိတ်တဆိတ်"],
+["loudly","အသံကျယ်ကျယ်"],
+["well","ကောင်းစွာ"],
+["badly","ဆိုးရွားစွာ"],
+["beautifully","လှပစွာ"],
+["clearly","ရှင်းလင်းစွာ"],
+["correctly","မှန်ကန်စွာ"],
+["wrongly","မှားယွင်းစွာ"],
+["together","အတူတကွ"],
+["alone","တစ်ယောက်တည်း"],
+["again","ထပ်မံ၍"],
+["once","တစ်ကြိမ်"],
+["twice","နှစ်ကြိမ်"],
+["daily","နေ့စဉ်"],
+["weekly","အပတ်စဉ်"],
+["monthly","လစဉ်"],
+["yearly","နှစ်စဉ်"],
+["already","ပြီးသား"],
+["yet","ယခုထိ"],
+["still","အခုထိ"],
+["just","အခုလေးတင်"],
+["finally","နောက်ဆုံးတွင်"],
+["especially","အထူးသဖြင့်"],
+["only","သာလျှင်"],
+["also","လည်း"],
+["even","တောင်မှ"],
+["instead","အစား"],
+["forward","ရှေ့သို့"],
+["backward","နောက်သို့"],
+["away","အဝေးသို့"],
+["nearby","အနီးအနားမှာ"],
+["abroad","နိုင်ငံခြားမှာ"],
+["far","အဝေးမှာ"],
+["close","အနီးကပ်"],
+["early","စောစော"],
+["late","နောက်ကျစွာ"],
+["fast","မြန်မြန်"],
+["hard","ကြိုးကြိုးစားစား"],
+["hardly","မရှိသလောက်"],
+["highly","အလွန်အမင်း"],
+["deeply","နက်နက်ရှိုင်းရှိုင်း"],
+["strongly","ပြင်းပြင်းထန်ထန်"],
+["freely","လွတ်လပ်စွာ"],
+["politely","ယဉ်ကျေးစွာ"],
+["honestly","ရိုးသားစွာ"],
+["bravely","ရဲရင့်စွာ"],
+["angrily","ဒေါသတကြီး"],
+["perfectly","ပြည့်စုံစွာ"],
+["simply","ရိုးရိုးရှင်းရှင်း"],
+["directly","တိုက်ရိုက်"],
+["immediately","ချက်ချင်း"],
+["suddenly","ရုတ်တရက်"],
+["recently","မကြာသေးမီက"],
+["currently","လက်ရှိတွင်"],
+["eventually","နောက်ဆုံးတွင်"],
+["therefore","ထို့ကြောင့်"],
+["however","သို့သော်"],
+["otherwise","မဟုတ်လျှင်"],
+["indeed","အမှန်ပင်"],
+["luckily","ကံကောင်းစွာ"],
+["unfortunately","ကံမကောင်းစွာ"],
+["seriously","အလေးအနက်ထား၍"]
+]
+},
+
+{
+name: "Preposition",
+myanmar: "ဝိဘတ်",
+words: [
+["in","အထဲမှာ"],
+["on","အပေါ်မှာ"],
+["at","မှာ"],
+["under","အောက်မှာ"],
+["over","အပေါ်ဘက်မှာ"],
+["above","အထက်မှာ"],
+["below","အောက်ဘက်မှာ"],
+["beside","ဘေးမှာ"],
+["next to","ဘေးကပ်လျက်"],
+["between","နှစ်ခုကြားမှာ"],
+["among","အများကြားမှာ"],
+["behind","နောက်မှာ"],
+["in front of","ရှေ့မှာ"],
+["near","အနီးမှာ"],
+["far from","အဝေးမှာ"],
+["inside","အတွင်းမှာ"],
+["outside","အပြင်မှာ"],
+["into","အထဲသို့"],
+["onto","အပေါ်သို့"],
+["out of","အပြင်သို့"],
+["from","မှ"],
+["to","သို့"],
+["toward","ဘက်သို့"],
+["through","ဖြတ်၍"],
+["across","တစ်ဖက်သို့"],
+["along","တစ်လျှောက်"],
+["around","ပတ်လည်"],
+["past","ကျော်လွန်၍"],
+["with","နှင့်အတူ"],
+["without","မပါဘဲ"],
+["for","အတွက်"],
+["about","အကြောင်း"],
+["of","၏"],
+["by","အားဖြင့်"],
+["before","မတိုင်မီ"],
+["after","ပြီးနောက်"],
+["during","အတွင်း"],
+["since","ကတည်းက"],
+["until","အထိ"],
+["within","အတွင်း"],
+["against","ဆန့်ကျင်၍"],
+["like","ကဲ့သို့"],
+["as","အဖြစ်"],
+["except","မှလွဲ၍"],
+["because of","ကြောင့်"],
+["due to","ကြောင့်"],
+["despite","သော်လည်း"],
+["including","အပါအဝင်"],
+["according to","အရ"]
+]
+},
+
+{
+name: "Conjunction",
+myanmar: "စကားဆက်",
+words: [
+["and","နှင့်"],
+["but","ဒါပေမဲ့"],
+["or","သို့မဟုတ်"],
+["so","ဒါကြောင့်"],
+["because","ဘာကြောင့်လဲဆိုတော့"],
+["although","သော်လည်း"],
+["though","သော်လည်း"],
+["if","လျှင်"],
+["unless","မဟုတ်လျှင်"],
+["when","သောအခါ"],
+["while","နေစဉ်"],
+["before","မတိုင်မီ"],
+["after","ပြီးနောက်"],
+["until","အထိ"],
+["since","ကတည်းက"],
+["as","အဖြစ်"],
+["than","ထက်"],
+["whether","ဟုတ်မဟုတ်"],
+["whereas","သော်လည်း"],
+["wherever","ဘယ်နေရာမဆို"],
+["once","တစ်ခါ"],
+["even if","ဖြစ်စေကာမူ"],
+["even though","သော်လည်း"],
+["as soon as","သည်နှင့်တစ်ပြိုင်နက်"],
+["so that","နိုင်ရန်"],
+["in order that","နိုင်ရန်"],
+["provided that","ဆိုလျှင်"],
+["as long as","သရွေ့"],
+["both…and","နှစ်ခုလုံး"],
+["either…or","ဖြစ်စေ…ဖြစ်စေ"],
+["neither…nor","လည်းမ…လည်းမ"],
+["not only…but also","သာမက…လည်း"],
+["whether…or","ဖြစ်စေ…ဖြစ်စေ"]
+]
+},
+
+{
+name: "Interjection",
+myanmar: "အာမေဍိတ်",
+words: [
+["Oh!","အော်!"],
+["Wow!","ဝိုး!"],
+["Hey!","ဟေး!"],
+["Hi!","ဟိုင်း!"],
+["Hello!","မင်္ဂလာပါ!"],
+["Ouch!","အာ့!"],
+["Oops!","အို့ပ်စ်!"],
+["Alas!","ဝမ်းနည်းစရာ!"],
+["Hurray!","ဟေး!"],
+["Hurrah!","ဝမ်းသာလိုက်တာ!"],
+["Bravo!","တော်လိုက်တာ!"],
+["Yay!","ဟေး!"],
+["Ah!","အာ!"],
+["Aha!","အော်… သိပြီ!"],
+["Hmm!","ဟမ်…"],
+["Er!","အဲ…"],
+["Um!","အမ်…"],
+["Well!","အင်း…"],
+["Phew!","တော်သေးတာပေါ့!"],
+["Yikes!","အမလေး!"],
+["Eww!","ရွံစရာကြီး!"],
+["Ugh!","စိတ်ညစ်စရာ!"],
+["Boo!","မကြိုက်ကြောင်းပြသသောအသံ"],
+["Shh!","တိတ်တိတ်!"],
+["Hush!","တိတ်တိတ်နေ!"],
+["Congratulations!","ဂုဏ်ယူပါတယ်!"],
+["Thanks!","ကျေးဇူးတင်ပါတယ်!"],
+["Sorry!","တောင်းပန်ပါတယ်!"],
+["Goodbye!","သွားတော့မယ်နော်!"],
+["Welcome!","ကြိုဆိုပါတယ်!"],
+["Gosh!","အမလေး!"],
+["Gee!","ဟာ!"],
+["Darn!","ဟာကွာ!"],
+["Psst!","တိုးတိုးလေး…"],
+["Whew!","ဟူး…"],
+["Tsk!","မနှစ်သက်သံ"],
+["Mmm!","အရသာရှိသံ"],
+["Yum!","စားကောင်းလိုက်တာ!"],
+["Ahem!","အဟမ်း!"],
+["Behold!","ကြည့်ကြပါ!"],
+["Indeed!","အမှန်ပဲ!"],
+["No!","မဟုတ်ဘူး!"],
+["Yes!","ဟုတ်တယ်!"],
+["Really!","တကယ်လား!"],
+["Goodness!","အို… ဘုရားရေ!"],
+["Heavens!","အမလေး!"],
+["Mercy!","သနားစရာ!"],
+["There!","ဟော… တွေ့ပြီ!"]
+]
+}
+
+];
+
+// Create tabs and vocabulary tables
+const tabs = document.getElementById("tabs");
+const content = document.getElementById("content");
+
+lessons.forEach((lesson, index) => {
+
+  const button = document.createElement("button");
+  button.className = "tab" + (index === 0 ? " active" : "");
+  button.innerHTML = `${lesson.name}<small>${lesson.myanmar}</small>`;
+
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+
+    button.classList.add("active");
+    document.getElementById("panel" + index).classList.add("active");
+  });
+
+  tabs.appendChild(button);
+
+  const section = document.createElement("section");
+  section.className = "panel" + (index === 0 ? " active" : "");
+  section.id = "panel" + index;
+
+  section.innerHTML = `
+    <h2>${lesson.name} — ${lesson.myanmar}</h2>
+    <input class="search" type="search" placeholder="English သို့မဟုတ် မြန်မာလို ရှာရန်">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>စဉ်</th>
+            <th>English</th>
+            <th>မြန်မာ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  `;
+
+  const tbody = section.querySelector("tbody");
+
+  lesson.words.forEach((word, i) => {
+    const row = document.createElement("tr");
+
+    [i + 1, word[0], word[1]].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+  });
+
+  const search = section.querySelector(".search");
+
+  search.addEventListener("input", () => {
+    const query = search.value.toLowerCase().trim();
+
+    section.querySelectorAll("tbody tr").forEach(row => {
+      row.style.display = row.textContent.toLowerCase().includes(query)
+        ? ""
+        : "none";
+    });
+  });
+
+  content.appendChild(section);
+});
+
+</script>
 </body>
 </html>
