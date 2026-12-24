@@ -96,104 +96,49 @@ rN();rV();rA();rD();
 </body>
 </html>
 const nouns=[
-စဉ် English အသံထွက် အဓိပ္ပာယ်
-1 Time တိုင်းမ် အချိန်
-2 Year ယီးယား နှစ်
-3 People ပီးပယ် လူများ
-4 Way ဝေး လမ်း/နည်းလမ်း
-5 Day ဒေး နေ့
-6 Man မန် လူ/ယောက်ျား
-7 Thing သင်း အရာ
-8 Woman ဝူးမန် မိန်းမ
-9 Life လိုက်ဖ် ဘဝ
-10 Child ချိုင်းလ်ဒ် ကလေး
-11 World ဝေါလ်ဒ် ကမ္ဘာ
-12 School စကူးလ် ကျောင်း
-13 State စတိတ် ပြည်နယ်/အခြေအနေ
-14 Family ဖားမလီ မိသားစု
-15 Student စတူးဒင့် ကျောင်းသား
-16 Group ဂရုပ် အုပ်စု
-17 Country ကန်ထရီ နိုင်ငံ
-18 Problem ပရော့ဘလမ် ပြဿနာ
-19 Hand ဟန်ဒ် လက်
-20 Part ပါတ် အပိုင်း
-21 Place ပလေး နေရာ
-22 Case ကေ့စ် အမှု/အခြေအနေ
-23 Week ဝီးခ် အပတ်
-24 Company ကမ်ပဏီ ကုမ္ပဏီ
-25 System စစ်စတမ် စနစ်
-26 Program ပရိုဂရမ် ပရိုဂရမ်
-27 Question ကွက်စချင်း မေးခွန်း
-28 Work ဝါ့ခ် အလုပ်
-29 Government ဂါဗန်မင့် အစိုးရ
-30 Number နမ်ဘာ နံပါတ်
-31 Night နိုက်တ် ည
-32 Point ပွိုင့် အချက်
-33 Home ဟုမ်း အိမ်
-34 Water ဝေါ်တာ ရေ
-35 Room ရူးမ် အခန်း
-36 Mother မားသား အမေ
-37 Area အေရီယာ ဧရိယာ
-38 Money မနီ ငွေ
-39 Story စတော်ရီ ပုံပြင်
-40 Fact ဖက်တ် အချက်အလက်
-41 Month မန့်သ် လ
-42 Lot လော့တ် အများကြီး
-43 Right ရိုက်တ် အခွင့်အရေး
-44 Study စတတီ လေ့လာမှု
-45 Book ဘွတ်ခ် စာအုပ်
-46 Eye အိုင် မျက်လုံး
-47 Job ဂျော့ဘ် အလုပ်
-48 Word ဝေါ့ဒ် စကားလုံး
-49 Business ဘစ်ဇနက်စ် စီးပွားရေး
-50 Issue အစ်ရှူး ကိစ္စ
-51 Side ဆိုက်ဒ် ဘက်
-52 Kind ကိုင်ဒ် အမျိုးအစား
-53 Head ဟက်ဒ် ခေါင်း
-54 House ဟောက်စ် အိမ်
-55 Service ဆာဗစ် ဝန်ဆောင်မှု
-56 Friend ဖရင့်ဒ် သူငယ်ချင်း
-57 Father ဖားသား အဖေ
-58 Power ပါဝါ စွမ်းအား
-59 Hour အာအာ နာရီ
-60 Game ဂေ့မ် ကစားနည်း
-61 Line လိုင်း မျဉ်း
-62 End အင်ဒ် အဆုံး
-63 Member မဲမ်ဘာ အဖွဲ့ဝင်
-64 Law လော ဥပဒေ
-65 Car ကား ကား
-66 City စီတီ မြို့
-67 Community ကွန်မြူနတီ အသိုင်းအဝိုင်း
-68 Name နေ့မ် နာမည်
-69 President ပရက်စီဒင့် သမ္မတ
-70 Team တီးမ် အသင်း
-71 Minute မီနစ် မိနစ်
-72 Idea အိုင်ဒီယာ အကြံဉာဏ်
-73 Kid ကစ်ဒ် ကလေး
-74 Body ဘော်ဒီ ခန္ဓာကိုယ်
-75 Information အင်ဖော်မေးရှင်း အချက်အလက်
-76 Back ဘက် နောက်ကျော
-77 Parent ပဲရင့် မိဘ
-78 Face ဖေ့စ် မျက်နှာ
-79 Others အားသား အခြားသူများ
-80 Level လဲဗယ် အဆင့်
-81 Office အော့ဖစ် ရုံး
-82 Door ဒေါ တံခါး
-83 Health ဟယ်လ်သ် ကျန်းမာရေး
-84 Person ပါဆင် လူ
-85 Art အာ့တ် အနုပညာ
-86 War ဝါး စစ်
-87 History ဟစ်စတရီ သမိုင်း
-88 Party ပါတီ ပါတီ/ပွဲ
-89 Result ရီဇတ် ရလဒ်
-90 Change ချိန်းဂျ် အပြောင်းအလဲ
-91 Morning မောနင်း မနက်
-92 Reason ရီးဇန် အကြောင်းရင်း
-93 Research ရီဆာ့ချ် သုတေသန
-94 Girl ဂါးလ် မိန်းကလေး
-95 Guy ဂိုင် ယောက်ျားလေး
-96 Moment မိုးမင့် အခိုက်အတန့်
-97 Air အဲယား လေ
-98 Teacher တီးချာ ဆရာ/ဆရာမ
-99 Force ဖော့စ် အင်အား
-100 Education အက်ဂျူကေးရှင်း ပညာရေး
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My English Learning</title>
+<style>
+body{font-family:'Pyidaungsu','Myanmar Text',Arial,sans-serif;background:#f3f5fa;margin:0;padding:15px}
+header{background:#173b70;color:#fff;padding:15px;border-radius:12px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff}
+th,td{border:1px solid #ccc;padding:7px;text-align:left}
+th{background:#2563eb;color:#fff}
+tr:nth-child(even){background:#f9f9f9}
+</style>
+</head>
+<body>
+<header>
+<h1>My English Learning</h1>
+<p>အခြေခံကနေ အင်္ဂလိပ်စာ လေ့လာကြမယ်</p>
+</header>
+
+<h2>Noun (နာမ်)</h2>
+<table>
+<tr><th>English</th><th>အသံထွက်</th><th>အဓိပ္ပာယ်</th></tr>
+<tr><td>Time</td><td>တိုင်းမ်</td><td>အချိန်</td></tr>
+<tr><td>Year</td><td>ယီးယား</td><td>နှစ်</td></tr>
+<tr><td>People</td><td>ပီးပယ်</td><td>လူများ</td></tr>
+<tr><td>Way</td><td>ဝေး</td><td>လမ်း</td></tr>
+<tr><td>Day</td><td>ဒေး</td><td>နေ့</td></tr>
+<tr><td>Man</td><td>မန်</td><td>လူ/ယောက်ျား</td></tr>
+<tr><td>Thing</td><td>သင်း</td><td>အရာ</td></tr>
+<tr><td>Woman</td><td>ဝူးမန်</td><td>မိန်းမ</td></tr>
+<tr><td>Life</td><td>လိုက်ဖ်</td><td>ဘဝ</td></tr>
+<tr><td>Child</td><td>ချိုင်းလ်ဒ်</td><td>ကလေး</td></tr>
+<tr><td>World</td><td>ဝေါလ်ဒ်</td><td>ကမ္ဘာ</td></tr>
+<tr><td>School</td><td>စကူးလ်</td><td>ကျောင်း</td></tr>
+<tr><td>Family</td><td>ဖားမလီ</td><td>မိသားစု</td></tr>
+<tr><td>Student</td><td>စတူးဒင့်</td><td>ကျောင်းသား</td></tr>
+<tr><td>Country</td><td>ကန်ထရီ</td><td>နိုင်ငံ</td></tr>
+<tr><td>Water</td><td>ဝေါ်တာ</td><td>ရေ</td></tr>
+<tr><td>Book</td><td>ဘွတ်ခ်</td><td>စာအုပ်</td></tr>
+<tr><td>Teacher</td><td>တီးချာ</td><td>ဆရာ/ဆရာမ</td></tr>
+</table>
+
+</body>
+</html>
